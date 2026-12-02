@@ -358,13 +358,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "boto3-stubs";
-  version = "1.44.11";
+  version = "1.44.15";
   pyproject = true;
 
   src = fetchPypi {
     pname = "boto3_stubs";
     inherit (finalAttrs) version;
-    hash = "sha256-juT9aLWtc5fp0RApD0/S6RhUnT09ZkqRTmWSZsBgTnU=";
+    hash = "sha256-Ue+1WzvrBgrMJqxtkdL8CNetyfVQsn0wniO5QUjApao=";
   };
 
   build-system = [ setuptools ];

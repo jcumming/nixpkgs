@@ -508,6 +508,8 @@ self: super: with self; {
 
   aioprometheus = callPackage ../development/python-modules/aioprometheus { };
 
+  aioproxmox = callPackage ../development/python-modules/aioproxmox { };
+
   aioptdevices = callPackage ../development/python-modules/aioptdevices { };
 
   aiopulse = callPackage ../development/python-modules/aiopulse { };
@@ -561,6 +563,8 @@ self: super: with self; {
   aiorwlock = callPackage ../development/python-modules/aiorwlock { };
 
   aiosaj = callPackage ../development/python-modules/aiosaj { };
+
+  aioseafile = callPackage ../development/python-modules/aioseafile { };
 
   aiosendspin = callPackage ../development/python-modules/aiosendspin { };
 
@@ -621,6 +625,8 @@ self: super: with self; {
   aiotools = callPackage ../development/python-modules/aiotools { };
 
   aiotractive = callPackage ../development/python-modules/aiotractive { };
+
+  aiotrimlight = callPackage ../development/python-modules/aiotrimlight { };
 
   aiounifi = callPackage ../development/python-modules/aiounifi { };
 
@@ -1203,6 +1209,10 @@ self: super: with self; {
 
   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {
     inherit (pkgs) antlr4;
+  };
+
+  antspyx = callPackage ../development/python-modules/antspyx {
+    inherit (pkgs) itk vtk;
   };
 
   anyascii = callPackage ../development/python-modules/anyascii { };
@@ -2843,6 +2853,8 @@ self: super: with self; {
   bundlewrap-teamvault = callPackage ../development/python-modules/bundlewrap-teamvault { };
 
   burner-redis = callPackage ../development/python-modules/burner-redis { };
+
+  busylib = callPackage ../development/python-modules/busylib { };
 
   busylight-core = callPackage ../development/python-modules/busylight-core { };
 
@@ -5470,6 +5482,8 @@ self: super: with self; {
 
   e3-core = callPackage ../development/python-modules/e3-core { };
 
+  e3dc-ess-modbus = callPackage ../development/python-modules/e3dc-ess-modbus { };
+
   e3nn = callPackage ../development/python-modules/e3nn { };
 
   eagle100 = callPackage ../development/python-modules/eagle100 { };
@@ -5592,6 +5606,10 @@ self: super: with self; {
   elasticsearchdsl = self.elasticsearch-dsl;
 
   electrickiwi-api = callPackage ../development/python-modules/electrickiwi-api { };
+
+  electrolux-group-developer-sdk =
+    callPackage ../development/python-modules/electrolux-group-developer-sdk
+      { };
 
   electrum-aionostr = callPackage ../development/python-modules/electrum-aionostr { };
 
@@ -7001,6 +7019,8 @@ self: super: with self; {
 
   gin-config = callPackage ../development/python-modules/gin-config { };
 
+  gio-pyio = callPackage ../development/python-modules/gio-pyio { };
+
   gios = callPackage ../development/python-modules/gios { };
 
   gipc = callPackage ../development/python-modules/gipc { };
@@ -8235,6 +8255,10 @@ self: super: with self; {
 
   human-readable = callPackage ../development/python-modules/human-readable { };
 
+  humanbound = callPackage ../development/python-modules/humanbound { };
+
+  humanbound-firewall = callPackage ../development/python-modules/humanbound-firewall { };
+
   humanfriendly = callPackage ../development/python-modules/humanfriendly { };
 
   humanize = callPackage ../development/python-modules/humanize { };
@@ -8400,7 +8424,7 @@ self: super: with self; {
   ifconfig-parser = callPackage ../development/python-modules/ifconfig-parser { };
 
   ifcopenshell = callPackage ../development/python-modules/ifcopenshell {
-    inherit (pkgs) cgal_5 libxml2;
+    inherit (pkgs) ifcopenshell;
   };
 
   iglo = callPackage ../development/python-modules/iglo { };
@@ -8616,6 +8640,8 @@ self: super: with self; {
 
   intervaltree = callPackage ../development/python-modules/intervaltree { };
 
+  intesis-gw-modbus = callPackage ../development/python-modules/intesis-gw-modbus { };
+
   into-dbus-python = callPackage ../development/python-modules/into-dbus-python { };
 
   inventree = callPackage ../development/python-modules/inventree { };
@@ -8802,7 +8828,7 @@ self: super: with self; {
       enablePython = true;
       enableRtk = false;
       stdenv =
-        if stdenv.cc.isGNU then pkgs.stdenvAdapters.useLibsFrom stdenv pkgs.gcc13Stdenv else stdenv;
+        if stdenv.cc.isGNU then pkgs.stdenvAdapters.useLibsFrom stdenv pkgs.gcc15Stdenv else stdenv;
     }
   );
 
@@ -10981,6 +11007,8 @@ self: super: with self; {
   metawear = callPackage ../development/python-modules/metawear { };
 
   meteo-lt-pkg = callPackage ../development/python-modules/meteo-lt-pkg { };
+
+  meteoalarmapi = callPackage ../development/python-modules/meteoalarmapi { };
 
   meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
 
@@ -13603,8 +13631,6 @@ self: super: with self; {
 
   pdf2image = callPackage ../development/python-modules/pdf2image { };
 
-  pdfkit = callPackage ../development/python-modules/pdfkit { };
-
   pdfminer-six = callPackage ../development/python-modules/pdfminer-six { };
 
   pdfplumber = callPackage ../development/python-modules/pdfplumber { };
@@ -14196,6 +14222,8 @@ self: super: with self; {
 
   powerline-mem-segment = callPackage ../development/python-modules/powerline-mem-segment { };
 
+  powersensor-local = callPackage ../development/python-modules/powersensor-local { };
+
   pox = callPackage ../development/python-modules/pox { };
 
   poyo = callPackage ../development/python-modules/poyo { };
@@ -14333,6 +14361,8 @@ self: super: with self; {
   prompthub-py = callPackage ../development/python-modules/prompthub-py { };
 
   propcache = callPackage ../development/python-modules/propcache { };
+
+  properdocs = callPackage ../development/python-modules/properdocs { };
 
   property-cached = callPackage ../development/python-modules/property-cached { };
 
@@ -14618,6 +14648,8 @@ self: super: with self; {
   py-multicodec = callPackage ../development/python-modules/py-multicodec { };
 
   py-multihash = callPackage ../development/python-modules/py-multihash { };
+
+  py-nanotts = callPackage ../development/python-modules/py-nanotts { };
 
   py-netgear-plus = callPackage ../development/python-modules/py-netgear-plus { };
 
@@ -15082,6 +15114,8 @@ self: super: with self; {
 
   pydeako = callPackage ../development/python-modules/pydeako { };
 
+  pydeako-community = callPackage ../development/python-modules/pydeako-community { };
+
   pydeck = callPackage ../development/python-modules/pydeck { };
 
   pydeconz = callPackage ../development/python-modules/pydeconz { };
@@ -15099,8 +15133,6 @@ self: super: with self; {
   pydeps = callPackage ../development/python-modules/pydeps { inherit (pkgs) graphviz; };
 
   pydes = callPackage ../development/python-modules/pydes { };
-
-  pydevccu = callPackage ../development/python-modules/pydevccu { };
 
   pydevd = callPackage ../development/python-modules/pydevd { };
 
@@ -21125,6 +21157,8 @@ self: super: with self; {
   tika-client = callPackage ../development/python-modules/tika-client { };
 
   tiktoken = callPackage ../development/python-modules/tiktoken { };
+
+  tile-ble = callPackage ../development/python-modules/tile-ble { };
 
   tiledb = callPackage ../development/python-modules/tiledb { inherit (pkgs) tiledb; };
 
