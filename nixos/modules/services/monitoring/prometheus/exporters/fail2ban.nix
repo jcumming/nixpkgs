@@ -61,9 +61,6 @@ in
 
   serviceOpts = {
     serviceConfig = {
-      DynamicUser = false;
-      ExecStart = "${getExe pkgs.prometheus-fail2ban-exporter} --collector.f2b.exit-on-socket-connection-error --collector.f2b.socket=${cfg.fail2banSocket}
-      ";
       SupplementaryGroups = [
         config.systemd.sockets.fail2ban.socketConfig.SocketGroup
       ];
