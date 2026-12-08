@@ -1,5 +1,5 @@
-{ stdenv, lib, config, requireFile
-, curl, SDL, SDL_image, libpng12, libjpeg, libvorbis, libogg, openal, libGLU
+{ stdenv, lib, requireFile
+, curl, SDL, SDL_image, libpng, libjpeg, libvorbis, libogg, openal, libGLU
 , libx11, libxext, libxft, fontconfig, zlib, makeDesktopItem }:
 
 assert stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux";
@@ -7,14 +7,14 @@ assert stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux";
 stdenv.mkDerivation rec {
   name = "gsb-1.56.0";
 
-  goBuyItNow = '' 
+  goBuyItNow = ''
     We cannot download the full version automatically, as you require a license.
     Once you bought a license, you need to add your downloaded version to the nix store.
 
     nix-store --add-fixed sha256 gsb1324679796.tar.gz
-  ''; 
+  '';
 
-  desktopItem = makeDesktopItem { 
+  desktopItem = makeDesktopItem {
     name = "gsb";
     exec = "GSB";
     comment = meta.description;
@@ -34,8 +34,8 @@ stdenv.mkDerivation rec {
   phases = "unpackPhase installPhase";
 
   # XXX: stdenv.lib.makeLibraryPath doesn't pick up /lib64
-  libPath = lib.makeLibraryPath [ stdenv.cc.cc stdenv.cc.libc ] 
-    + ":" + lib.makeLibraryPath [ SDL SDL_image libjpeg libpng12 libGLU ]
+  libPath = lib.makeLibraryPath [ stdenv.cc.cc stdenv.cc.libc ]
+    + ":" + lib.makeLibraryPath [ SDL SDL_image libjpeg libpng libGLU ]
     + ":" + lib.makeLibraryPath [ curl openal libvorbis libogg ]
     + ":" + lib.makeLibraryPath [ libx11 libxext libxft fontconfig zlib ]
     + ":" + stdenv.cc.cc + "/lib64";
@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
     mkdir -p $out/bin
 
     # hope this works, libcurl.3 is deprecated because of security problems
-    sed -i -e "s/libcurl.so.3/libcurl.so.4/g" ./GSB.bin.$arch 
+    sed -i -e "s/libcurl.so.3/libcurl.so.4/g" ./GSB.bin.$arch
 
     patchelf \
       --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
