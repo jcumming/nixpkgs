@@ -412,9 +412,9 @@ with pkgs;
   dotnet-aspnetcore_10 = dotnetCorePackages.aspnetcore_10_0;
   dotnet-aspnetcore_11 = dotnetCorePackages.aspnetcore_11_0;
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.runtime_8_0;
-  dotnet-aspnetcore = dotnetCorePackages.aspnetcore_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  dotnet-aspnetcore = dotnetCorePackages.aspnetcore_10_0;
 
   inherit (dotnetCorePackages)
     buildDotnetModule
@@ -1310,8 +1310,6 @@ with pkgs;
   foxdot = with python3Packages; toPythonApplication foxdot;
 
   fluffychat-web = fluffychat.override { targetFlutterPlatform = "web"; };
-
-  gams = callPackage ../tools/misc/gams (config.gams or { });
 
   gancioPlugins = recurseIntoAttrs (callPackage ../by-name/ga/gancio/plugins.nix { });
 
@@ -2821,8 +2819,6 @@ with pkgs;
   corretto25 = javaPackages.compiler.corretto25;
 
   inherit (callPackage ../development/compilers/crystal { })
-    crystal_1_14
-    crystal_1_15
     crystal_1_16
     crystal_1_17
     crystal_1_18
@@ -4455,21 +4451,6 @@ with pkgs;
     libc = targetPackages.preLibcHeaders or preLibcHeaders;
   };
 
-  # Held back 2.38 release. Remove once all dependencies are ported to 2.39.
-  binutils-unwrapped_2_38 = callPackage ../development/tools/misc/binutils/2.38 {
-    autoreconfHook = autoreconfHook269;
-    # FHS sys dirs presumably only have stuff for the build platform
-    noSysDirs = (stdenv.targetPlatform != stdenv.hostPlatform) || noSysDirs;
-  };
-
-  libbfd_2_38 = callPackage ../development/tools/misc/binutils/2.38/libbfd.nix {
-    autoreconfHook = buildPackages.autoreconfHook269;
-  };
-
-  libopcodes_2_38 = callPackage ../development/tools/misc/binutils/2.38/libopcodes.nix {
-    autoreconfHook = buildPackages.autoreconfHook269;
-  };
-
   # Here we select the default bintools implementations to be used.  Note when
   # cross compiling these are used not for this stage but the *next* stage.
   # That is why we choose using this stage's target platform / next stage's
@@ -5910,6 +5891,7 @@ with pkgs;
 
   inherit
     ({
+      protobuf_37 = callPackage ../development/libraries/protobuf/37.nix { };
       protobuf_36 = callPackage ../development/libraries/protobuf/36.nix { };
       protobuf_35 = callPackage ../development/libraries/protobuf/35.nix { };
       protobuf_34 = callPackage ../development/libraries/protobuf/34.nix { };
@@ -5930,6 +5912,7 @@ with pkgs;
         abseil-cpp = abseil-cpp_202103;
       };
     })
+    protobuf_37
     protobuf_36
     protobuf_35
     protobuf_34
@@ -8049,10 +8032,6 @@ with pkgs;
     k3s_1_37
     ;
   k3s = k3s_1_36;
-
-  kotatogram-desktop =
-    callPackage ../applications/networking/instant-messengers/telegram/kotatogram-desktop
-      { };
 
   kubectl-convert = kubectl.convert;
 
