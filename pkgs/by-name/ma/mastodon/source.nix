@@ -5,17 +5,17 @@
   patches ? [ ],
 }:
 let
-  version = "5.0.1";
+  version = "5.0.3";
 in
 applyPatches {
   src = fetchFromGitHub {
     owner = "mastodon";
     repo = "mastodon";
     rev = "v${version}";
-    hash = "sha256-sY7i6RfAziX4l3PYZlxjyGX1LC/6Bjjrvp9s4piDOrg=";
+    hash = "sha256-pysyf5TfauvLAzdmnD3TH3XusTTCk4tcAqbnEbA1MaY=";
     passthru = {
       inherit version;
-      yarnHash = "sha256-jyo5nad+rj9BwngAtRkbMBvxaxFoPZNYyn3L3C9UzeY=";
+      yarnHash = "sha256-XQWdnjW5aU5o6t083akD23TK/wmCJd3poSv+We4DuUI=";
       yarnMissingHashes = ./missing-hashes.json;
     };
   };
