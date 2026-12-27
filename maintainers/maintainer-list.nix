@@ -12248,6 +12248,11 @@
     github = "hxtmdev";
     githubId = 7771007;
   };
+  hypnoticocelot = {
+    name = "HypnoticOcelot";
+    github = "RealHypnoticOcelot";
+    githubId = 57046530;
+  };
   hythera = {
     name = "Hythera";
     github = "Hythera";
@@ -33290,6 +33295,11 @@
     github = "yash-garg";
     githubId = 33605526;
     name = "Yash Garg";
+  };
+  yasunori0418 = {
+    github = "yasunori0418";
+    githubId = 74786563;
+    name = "yasunori0418";
   };
   yavko = {
     name = "Yavor Kolev";
