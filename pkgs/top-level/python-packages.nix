@@ -536,8 +536,6 @@ self: super: with self; {
 
   aiorecollect = callPackage ../development/python-modules/aiorecollect { };
 
-  aioredis = callPackage ../development/python-modules/aioredis { };
-
   aioresponses = callPackage ../development/python-modules/aioresponses { };
 
   aioridwell = callPackage ../development/python-modules/aioridwell { };
