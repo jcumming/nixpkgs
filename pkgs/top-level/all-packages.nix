@@ -314,6 +314,10 @@ with pkgs;
 
   buildLakePackage = callPackage ../build-support/lake { };
 
+  buku-with-server = buku.override {
+    withServer = true;
+  };
+
   cameractrls-gtk4 = cameractrls.override { withGtk = 4; };
 
   cameractrls-gtk3 = cameractrls.override { withGtk = 3; };
@@ -331,8 +335,6 @@ with pkgs;
   dhallToNix = callPackage ../build-support/dhall/to-nix.nix { };
 
   dinghy = with python3Packages; toPythonApplication dinghy;
-
-  djgpp = djgpp_i586;
 
   dnf-plugins-core = with python3Packages; toPythonApplication dnf-plugins-core;
 
@@ -1096,10 +1098,6 @@ with pkgs;
 
   ### APPLICATIONS/EMULATORS/RETROARCH
 
-  dolphin-emu-primehack = callPackage ../by-name/do/dolphin-emu/package.nix {
-    dolphinVariant = "primehack";
-  };
-
   libretro = recurseIntoAttrs (callPackage ../by-name/li/libretroPackages/packages.nix { });
 
   retroarch = wrapRetroArch { };
@@ -1296,7 +1294,6 @@ with pkgs;
   androidenv = callPackage ../development/mobile/androidenv { };
 
   androidndkPkgs = androidndkPkgs_30;
-  androidndkPkgs_28 = (callPackage ../development/androidndk-pkgs { })."28";
   androidndkPkgs_29 = (callPackage ../development/androidndk-pkgs { })."29";
   androidndkPkgs_30 = (callPackage ../development/androidndk-pkgs { })."30";
 
@@ -1362,6 +1359,8 @@ with pkgs;
           --prefix PATH ":" "${git}/bin:${cabal-install}/bin"
       '';
     });
+
+  cement = with python3Packages; toPythonApplication cement;
 
   cleanit = with python3Packages; toPythonApplication cleanit;
 
@@ -1763,6 +1762,7 @@ with pkgs;
 
   rocmPackages = rocmPackages_7;
   rocmPackages_7 = recurseIntoAttrs (callPackage ../development/rocm-modules/7 { });
+  rocmPackages_10 = recurseIntoAttrs (callPackage ../development/rocm-modules/10 { });
 
   tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
 
@@ -2729,10 +2729,6 @@ with pkgs;
   binaryen = callPackage ../development/compilers/binaryen {
     nodejs = nodejs-slim;
     inherit (python3Packages) filecheck;
-  };
-
-  codon = callPackage ../development/compilers/codon {
-    inherit (llvmPackages) lld stdenv;
   };
 
   colmapWithCuda = colmap.override { cudaSupport = true; };
@@ -4006,7 +4002,7 @@ with pkgs;
 
   luajit = if stdenv.hostPlatform.isRiscV64 then luajit_openresty else luajit_2_1;
 
-  luarocks = lua52Packages.luarocks;
+  luarocks = lua55Packages.luarocks;
   luarocks-nix = lua52Packages.luarocks-nix;
 
   ### END OF LUA
@@ -5253,16 +5249,6 @@ with pkgs;
     gdktarget = "x11";
   };
 
-  # On darwin gtk uses cocoa by default instead of x11.
-  gtk3-x11 = gtk3.override {
-    cairo = cairo.override { x11Support = true; };
-    pango = pango.override {
-      cairo = cairo.override { x11Support = true; };
-      x11Support = true;
-    };
-    x11Support = true;
-  };
-
   gtk-mac-integration-gtk2 = gtk-mac-integration.override {
     gtk = gtk2;
   };
@@ -5790,7 +5776,6 @@ with pkgs;
 
   inherit (callPackages ../by-name/li/libressl { })
     # When you remove a version here, add a notice in aliases.nix.
-    libressl_4_3
     libressl_4_4
     ;
 
@@ -6601,8 +6586,6 @@ with pkgs;
     }
   );
 
-  _surrealdbPackage = ../by-name/su/surrealdb/package.nix;
-
   icingaweb2 = callPackage ../servers/icingaweb2 { };
   icingaweb2Modules = recurseIntoAttrs {
     theme-april = callPackage ../servers/icingaweb2/theme-april { };
@@ -6754,6 +6737,7 @@ with pkgs;
     mariadb_1011
     mariadb_114
     mariadb_118
+    mariadb_123
     ;
   mariadb = mariadb_114;
   mariadb-embedded = mariadb.override { withEmbedded = true; };
@@ -7353,8 +7337,6 @@ with pkgs;
     docbook-xsl-nons
     docbook-xsl-ns
     ;
-
-  documentation-highlighter = callPackage ../misc/documentation-highlighter { };
 
   moeli = eduli;
 

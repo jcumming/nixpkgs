@@ -12,21 +12,24 @@
   nix-update-script,
   versionCheckHook,
 }:
+let
+  pnpm = pnpm_12;
+in
 buildGoModule (finalAttrs: {
   pname = "pocket-id";
-  version = "3.3.0";
+  version = "3.6.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pocket-id";
     repo = "pocket-id";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MnPGHA2r0hifMYyAj2LlxpD7sQFH0qXLlYfhSDROr+g=";
+    hash = "sha256-WBorqH0+x0Fd3uMkM7RD0or8lY/+3M8IOq4k22Mi4iE=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  vendorHash = "sha256-MfydEzjaIE3rJqMdesSoHb8lxBrSeHndI+Jt+mf4+xg=";
+  vendorHash = "sha256-kgZpZp3X7Qf/zqcGXqx/BVzq84m0Rlte0QnBD0priwA=";
 
   subPackages = [ "cmd" ];
 
@@ -71,13 +74,13 @@ buildGoModule (finalAttrs: {
       nodejs
       pnpmConfigHook
       pnpmBuildHook
-      pnpm_12
+      pnpm
     ];
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
-      pnpm = pnpm_12;
+      inherit pnpm;
       fetcherVersion = 5;
-      hash = "sha256-zfqQ2ZG5qeV6i61FNauwB5k+4OdTkmxm13lPDv256k8=";
+      hash = "sha256-mxjJwOjUAp3Y7rMFG2QD2YAVtoDzzBI0eoFLHBELS98=";
     };
 
     env.BUILD_OUTPUT_PATH = "dist";

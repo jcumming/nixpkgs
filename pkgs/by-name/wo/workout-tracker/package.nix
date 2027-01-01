@@ -8,19 +8,19 @@
 }:
 let
   pname = "workout-tracker";
-  version = "2.12.0";
+  version = "3.1.1";
 
   src = fetchFromGitHub {
     owner = "jovandeginste";
     repo = "workout-tracker";
     tag = "v${version}";
-    hash = "sha256-X7YrWr31NiOZ1Wz7K7PENLgzJE8Us1qrs0GodaBGL30=";
+    hash = "sha256-W9oCBECUYYxYnmqGRnL8S6hxrc+t38bltIo3Pk6XaVI=";
   };
 
   assets = buildNpmPackage {
     pname = "${pname}-assets";
     inherit version src;
-    npmDepsHash = "sha256-XA8NQx5seRfMBCFZfr+7kP2HNNkU0uy4MtmzGsedTKo=";
+    npmDepsHash = "sha256-PllV19TPHFM2Vo5H7C+ASQMClStOFCM6NOv2paDezww=";
     makeCacheWritable = true;
     postPatch = ''
       cd frontend
@@ -35,7 +35,7 @@ in
 buildGoModule {
   inherit pname version src;
 
-  vendorHash = "sha256-a9Ni9xOXq7Dq4kUPJdorXF/ocCi6DK5iMFObH6I8hds=";
+  vendorHash = "sha256-AyBe4sKV2oABp3ruHys8s1g/oLY6cvBgM3jNBUaektg=";
 
   postPatch = ''
     rm -r assets

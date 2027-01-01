@@ -45,6 +45,7 @@
   openscad,
   openssh,
   openssl,
+  presenterm,
   ranger,
   ripgrep,
   slang-server,
@@ -261,6 +262,7 @@ assertNoAdditions {
   };
 
   atlas-nvim = super.atlas-nvim.overrideAttrs {
+    buildInputs = [ neovim-unwrapped ];
     nvimSkipModules = [
       # Requires Diffview plugin initialization to populate DiffviewGlobal.
       "atlas.pulls.diff.diffview.keymaps"
@@ -3556,6 +3558,16 @@ assertNoAdditions {
     };
   });
 
+  nvim-prose = super.nvim-prose.overrideAttrs {
+    nvimSkipModules = [
+      # Optional lualine integration components; they extend
+      # lualine.component at the top level and are only usable with
+      # lualine-nvim on the runtimepath.
+      "lualine.components.prose_reading_time"
+      "lualine.components.prose_word_count"
+    ];
+  };
+
   nvim-remote-containers = super.nvim-remote-containers.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.unfree;
@@ -3928,6 +3940,10 @@ assertNoAdditions {
 
   popup-nvim = super.popup-nvim.overrideAttrs {
     dependencies = [ self.plenary-nvim ];
+  };
+
+  presenterm-nvim = super.presenterm-nvim.overrideAttrs {
+    runtimeDeps = [ presenterm ];
   };
 
   PreserveNoEOL = super.PreserveNoEOL.overrideAttrs (old: {
@@ -5700,6 +5716,10 @@ assertNoAdditions {
       license = lib.licenses.vim;
     };
   });
+
+  vim-slime-cells = super.vim-slime-cells.overrideAttrs {
+    dependencies = [ self.vim-slime ];
+  };
 
   vim-smalls = super.vim-smalls.overrideAttrs (old: {
     meta = old.meta // {

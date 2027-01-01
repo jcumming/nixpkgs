@@ -498,6 +498,8 @@ self: super: with self; {
 
   aiooui = callPackage ../development/python-modules/aiooui { };
 
+  aiopathlib = callPackage ../development/python-modules/aiopathlib { };
+
   aiopegelonline = callPackage ../development/python-modules/aiopegelonline { };
 
   aiopg = callPackage ../development/python-modules/aiopg { };
@@ -1202,6 +1204,8 @@ self: super: with self; {
   anthemav = callPackage ../development/python-modules/anthemav { };
 
   anthropic = callPackage ../development/python-modules/anthropic { };
+
+  anthropic_1 = callPackage ../development/python-modules/anthropic_1 { };
 
   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {
     inherit (pkgs) antlr4;
@@ -4093,6 +4097,8 @@ self: super: with self; {
 
   cython = callPackage ../development/python-modules/cython { };
 
+  cython-cmake = callPackage ../development/python-modules/cython-cmake { };
+
   cython-test-exception-raiser =
     callPackage ../development/python-modules/cython-test-exception-raiser
       { };
@@ -4556,8 +4562,6 @@ self: super: with self; {
 
   discid = callPackage ../development/python-modules/discid { };
 
-  discogs-client = callPackage ../development/python-modules/discogs-client { };
-
   discord-webhook = callPackage ../development/python-modules/discord-webhook { };
 
   discordpy = callPackage ../development/python-modules/discordpy { };
@@ -4924,6 +4928,8 @@ self: super: with self; {
   django-pattern-library = callPackage ../development/python-modules/django-pattern-library { };
 
   django-payments = callPackage ../development/python-modules/django-payments { };
+
+  django-permissionedforms = callPackage ../development/python-modules/django-permissionedforms { };
 
   django-pgactivity = callPackage ../development/python-modules/django-pgactivity { };
 
@@ -6510,6 +6516,8 @@ self: super: with self; {
   flask-testing = callPackage ../development/python-modules/flask-testing { };
 
   flask-themer = callPackage ../development/python-modules/flask-themer { };
+
+  flask-themes2 = callPackage ../development/python-modules/flask-themes2 { };
 
   flask-unsign = callPackage ../development/python-modules/flask-unsign { };
 
@@ -9625,6 +9633,8 @@ self: super: with self; {
 
   langdetect = callPackage ../development/python-modules/langdetect { };
 
+  langdetect-rs = callPackage ../development/python-modules/langdetect-rs { };
+
   langfuse = callPackage ../development/python-modules/langfuse { };
 
   langgraph = callPackage ../development/python-modules/langgraph { };
@@ -10219,8 +10229,6 @@ self: super: with self; {
   linknlink = callPackage ../development/python-modules/linknlink { };
 
   linode = callPackage ../development/python-modules/linode { };
-
-  linode-api = callPackage ../development/python-modules/linode-api { };
 
   linode-api4 = callPackage ../development/python-modules/linode-api4 { };
 
@@ -11207,6 +11215,8 @@ self: super: with self; {
   minio = callPackage ../development/python-modules/minio { };
 
   minisbd = callPackage ../development/python-modules/minisbd { };
+
+  minitcl = callPackage ../development/python-modules/minitcl { };
 
   miniupnpc = callPackage ../development/python-modules/miniupnpc { };
 
@@ -12702,6 +12712,8 @@ self: super: with self; {
 
   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
 
+  nvsmi = callPackage ../development/python-modules/nvsmi { };
+
   nvtx = callPackage ../development/python-modules/nvtx {
     # Only for its source and versions. Every CUDA package set from 12.9 on has the same source
     # build, while earlier ones (possibly the default cudaPackages) use the redistributable.
@@ -13815,8 +13827,6 @@ self: super: with self; {
 
   periodiq = callPackage ../development/python-modules/periodiq { };
 
-  permissionedforms = callPackage ../development/python-modules/permissionedforms { };
-
   perplexityai = callPackage ../development/python-modules/perplexityai { };
 
   persim = callPackage ../development/python-modules/persim { };
@@ -13977,6 +13987,8 @@ self: super: with self; {
   pims = callPackage ../development/python-modules/pims { };
 
   pinboard = callPackage ../development/python-modules/pinboard { };
+
+  pindakaas = callPackage ../development/python-modules/pindakaas { };
 
   pinecone = callPackage ../development/python-modules/pinecone { };
 
@@ -16499,6 +16511,8 @@ self: super: with self; {
 
   pyrejseplan = callPackage ../development/python-modules/pyrejseplan { };
 
+  pyremctl = callPackage ../development/python-modules/pyremctl { inherit (pkgs) remctl; };
+
   pyrender = callPackage ../development/python-modules/pyrender {
     inherit (pkgs) mesa;
   };
@@ -16709,8 +16723,6 @@ self: super: with self; {
   pysimplesoap = callPackage ../development/python-modules/pysimplesoap { };
 
   pysindy = callPackage ../development/python-modules/pysindy { };
-
-  pysingleton = callPackage ../development/python-modules/pysingleton { };
 
   pyskyqhub = callPackage ../development/python-modules/pyskyqhub { };
 
@@ -17757,6 +17769,8 @@ self: super: with self; {
 
   python-ulid = callPackage ../development/python-modules/python-ulid { };
 
+  python-usbtmc = callPackage ../development/python-modules/python-usbtmc { };
+
   python-utils = callPackage ../development/python-modules/python-utils { };
 
   python-vagrant = callPackage ../development/python-modules/python-vagrant { };
@@ -17804,6 +17818,8 @@ self: super: with self; {
   python-zunclient = callPackage ../development/python-modules/python-zunclient { };
 
   python3-application = callPackage ../development/python-modules/python3-application { };
+
+  python3-discogs-client = callPackage ../development/python-modules/python3-discogs-client { };
 
   python3-eventlib = callPackage ../development/python-modules/python3-eventlib { };
 
@@ -18212,8 +18228,6 @@ self: super: with self; {
 
   qrcodegen = callPackage ../development/python-modules/qrcodegen { qrcodegen = pkgs.qrcodegen; };
 
-  qreactor = callPackage ../development/python-modules/qreactor { };
-
   qscintilla = callPackage ../development/python-modules/qscintilla {
     useQt6 = false;
   };
@@ -18221,6 +18235,8 @@ self: super: with self; {
   qstylizer = callPackage ../development/python-modules/qstylizer { };
 
   qt-material = callPackage ../development/python-modules/qt-material { };
+
+  qt-reactor = callPackage ../development/python-modules/qt-reactor { };
 
   qt5reactor = callPackage ../development/python-modules/qt5reactor { };
 
@@ -18370,6 +18386,8 @@ self: super: with self; {
 
   ray = callPackage ../development/python-modules/ray { };
 
+  raydriver = callPackage ../development/python-modules/raydriver { };
+
   raygeo = callPackage ../development/python-modules/raygeo { };
 
   raylib = callPackage ../development/python-modules/raylib { inherit (pkgs) raylib; };
@@ -18513,8 +18531,6 @@ self: super: with self; {
 
   rembg = callPackage ../development/python-modules/rembg { };
 
-  remctl = callPackage ../development/python-modules/remctl { remctl-c = pkgs.remctl; };
-
   remi = callPackage ../development/python-modules/remi { };
 
   remote-pdb = callPackage ../development/python-modules/remote-pdb { };
@@ -18654,6 +18670,8 @@ self: super: with self; {
   responses = callPackage ../development/python-modules/responses { };
 
   respx = callPackage ../development/python-modules/respx { };
+
+  respx2 = callPackage ../development/python-modules/respx2 { };
 
   restfly = callPackage ../development/python-modules/restfly { };
 
@@ -21483,6 +21501,8 @@ self: super: with self; {
 
   torch-memory-saver = callPackage ../development/python-modules/torch-memory-saver { };
 
+  torch-mlir = callPackage ../development/python-modules/torch-mlir { inherit (pkgs) cmake ninja; };
+
   # Required to test triton
   torch-no-triton = self.torch.override { tritonSupport = false; };
 
@@ -22689,8 +22709,6 @@ self: super: with self; {
 
   usbrelay-py = callPackage ../os-specific/linux/usbrelay/python.nix { };
 
-  usbtmc = callPackage ../development/python-modules/usbtmc { };
-
   usearch = callPackage ../development/python-modules/usearch { };
 
   useful-types = callPackage ../development/python-modules/useful-types { };
@@ -22735,8 +22753,6 @@ self: super: with self; {
   uwsgi-chunked = callPackage ../development/python-modules/uwsgi-chunked { };
 
   uxsim = callPackage ../development/python-modules/uxsim { };
-
-  vaa = callPackage ../development/python-modules/vaa { };
 
   vacuum-map-parser-base = callPackage ../development/python-modules/vacuum-map-parser-base { };
 
@@ -23163,10 +23179,6 @@ self: super: with self; {
   webthing = callPackage ../development/python-modules/webthing { };
 
   webthing-ws = callPackage ../development/python-modules/webthing-ws { };
-
-  weconnect = callPackage ../development/python-modules/weconnect { };
-
-  weconnect-mqtt = callPackage ../development/python-modules/weconnect-mqtt { };
 
   weheat = callPackage ../development/python-modules/weheat { };
 

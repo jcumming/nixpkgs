@@ -66,6 +66,11 @@ stdenv.mkDerivation (
 
     patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
 
+    postPatch = ''
+      # The public identifiers are baked into the web client at build time.
+      cp .env.example .env
+    '';
+
     nativeBuildInputs = [
       installShellFiles
       jq
@@ -294,6 +299,7 @@ stdenv.mkDerivation (
         exec = "t3code-desktop %U";
         terminal = false;
         icon = "t3code";
+        startupNotify = true;
         startupWMClass = "com.t3tools.T3Code";
         categories = [ "Development" ];
         mimeTypes = [ "x-scheme-handler/t3code" ];

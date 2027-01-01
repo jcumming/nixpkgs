@@ -35,7 +35,7 @@
 }:
 buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
   pname = "cuda-core";
-  version = "1.3.0";
+  version = "1.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -44,7 +44,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     tag = "cuda-core-v${finalAttrs.version}";
     # The build requires the pinned CCCL submodule (cuda_core/third_party/cccl)
     fetchSubmodules = true;
-    hash = "sha256-6flY8rPwBH+t9KuCkQsulfXDX1ZPY/kxe1uxN0IjbQ0=";
+    hash = "sha256-OrTUzRta747/aJsXBGkncHs7gfiVAyOzhaFO0ZtKIas=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/cuda_core";
@@ -64,6 +64,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     # root. Point them at the separate CCCL and runtime header prefixes instead. Only when testing, so that the package
     # itself doesn't depend on CCCL.
     lib.optionals finalAttrs.doInstallCheck [
+      # https://github.com/NVIDIA/cuda-python/issues/3903
+      ./limit-fstat-failure-to-cache-fd.patch
       (replaceVars ./cuda-include-paths.patch {
         cccl = "${lib.getInclude cudaPackages.cccl}/include";
         cudartInclude = "${lib.getInclude cudaPackages.cuda_cudart}/include";

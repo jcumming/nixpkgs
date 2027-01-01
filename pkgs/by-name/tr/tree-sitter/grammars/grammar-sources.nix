@@ -1248,9 +1248,9 @@
   };
 
   hcl = {
-    version = "1.2.0";
+    version = "2.0.0";
     url = "github:tree-sitter-grammars/tree-sitter-hcl";
-    hash = "sha256-Kq0KtkF6xtZcN2s8KzYGyguJH2iOTlA2WRytZ+KGTUE=";
+    hash = "sha256-MsV1A83ZlLYmTMTSu7gu3/K3qMuVBJHnagRvPLyu2PE=";
     meta = {
       license = lib.licenses.asl20;
     };
@@ -3388,9 +3388,9 @@
   };
 
   vcl = rec {
-    version = "0.4.1";
+    version = "0.5.0";
     url = "github:ntsk/tree-sitter-vcl?ref=v${version}";
-    hash = "sha256-KnEB2iLjw8wIXAsDPVg+w+YEI/UzlgSftPUMpS6hQEQ=";
+    hash = "sha256-cJ44SX7vtjDVG02Itghp6CpMuTwR8a/JlkTLxrFnk4c=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
@@ -3625,9 +3625,9 @@
   };
 
   yaml = {
-    version = "0.7.2";
+    version = "0.8.0";
     url = "github:tree-sitter-grammars/tree-sitter-yaml";
-    hash = "sha256-BX6TOfAZLW+0h2TNsgsLC9K2lfirraCWlBN2vCKiXQ4=";
+    hash = "sha256-4/ZuAhn4YOHCGWfT3q8WIv4pAFUzoJqi1sErCkIPa40=";
     meta = {
       license = lib.licenses.mit;
     };
